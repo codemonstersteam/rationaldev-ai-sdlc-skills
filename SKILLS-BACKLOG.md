@@ -63,6 +63,12 @@
 | `agent-ready-gate` | orchestrator (Witt) | входной чеклист «задача в границах 1–2 модулей»; что делать, если шире (переформулировать / рефакторинг границ до запуска) |
 | `epic-decomposition` | orchestrator (Witt), planner (Wirth) | разложить эпик на стори с per-service `.agent/planner/plan.md`, связать зависимости (PR в порядке зависимости, «Depends on #X»); переиспользует PART II `platform-landing` |
 
+### 🟡 P2 — реализация в JVM-домене
+
+| Скилл | Роль | Должен покрыть |
+|---|---|---|
+| `java-implementation` | implementer (Hughes), fixer (Linger) | реализация на Java/Spring/Hibernate так же детерминированно, как `program-implementation` для Go: конвенции модулей, транзакционные границы, работа с JPA/jOOQ, сборка (Maven/Gradle), прогон тестов. **Зачем:** `performance-review-fix-skill` роутит фикс по домену находки, но java-имплементерского скилла в библиотеке нет — сейчас доменной опорой служит файл правила из `java-performance-review-skill/rules/`, а дисциплина берётся из `db-io`/`queue-io`/`db-schema` (они написаны под Go-тулинг) |
+
 ### ⚪ P3 — опционально, только если появится высокая нагрузка
 
 | Скилл | Роль | Должен покрыть |
