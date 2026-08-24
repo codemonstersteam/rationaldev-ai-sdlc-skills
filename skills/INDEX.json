@@ -121,6 +121,13 @@
       "description": "The SECOND planner — turn the operator-approved design package (program-design) into implementation tickets one at a time, each carrying the MINIMAL atomic context that fits a weaker tier, with the exact io sub-skills attached by a deterministic router (io: type → skills). Use at stage 11, after Gate #1, to prepare per-module/per-slice tickets an implementer subagent executes independently (tests → module → green → mark done). Do NOT design module trees/contracts (program-design) or write code (program-implementation). Tier-agnostic: io-router table, a minimal-context checklist, STOP."
     },
     {
+      "name": "java-performance-review-skill",
+      "path": "skills/lib/java-performance-review-skill/SKILL.md",
+      "version": "1.0",
+      "status": "stable",
+      "description": "Static performance review of a Java Enterprise repository — find real and potential bottlenecks, scalability blockers and architecture risks before production, and emit a severity-ranked report. Carries 410 catalogued rules (Java/collections/streams/concurrency, Spring transactions, Hibernate, jOOQ, SQL, PostgreSQL, Liquibase, Kafka, microservice architecture) plus a severity model, a scoring formula and report templates. Use when someone asks for a performance/scalability review, an N+1 or lock-contention hunt, or a pre-release perf audit of a JVM service. Do NOT use as a style linter (code-style), as a substitute for module design (program-design), or to invent findings that no code proves. Read-only over the target repo — it produces a report, not a patch; applying the findings is performance-review-fix-skill. Keywords - performance, N+1, index, transaction, lock contention, GC, thread pool, backpressure, scalability, bottleneck."
+    },
+    {
       "name": "llm-client",
       "path": "skills/lib/llm-client/SKILL.md",
       "version": "1.0",
@@ -154,6 +161,13 @@
       "version": "1.0",
       "status": "stable",
       "description": "Author the service's own OpenAPI 3.x contract for synchronous HTTP endpoints at api-specification/openapi.yaml — one frozen contract per service, derived deterministically from the slice's fully-dressed use case and failure-mode map. Use at stage 3 for a slice whose external input is HTTP; the spec then feeds contract-tests (pass C1), component-tests, and program-design Step 0. Do NOT use for async/events (asyncapi-spec) or for consumer expectations of another service's API (contract-tests). Tier-agnostic: derivation router, hard rules, validation, STOP."
+    },
+    {
+      "name": "performance-review-fix-skill",
+      "path": "skills/lib/performance-review-fix-skill/SKILL.md",
+      "version": "1.0",
+      "status": "stable",
+      "description": "Turn a finished java-performance-review-skill report into applied fixes, one finding at a time, under human selection. For every finding the agent drafts a fix proposal (what changes, where, blast radius, expected effect, risk); the USER picks which ones to fix; the agent then loads the domain skill the finding's technology routes to, makes that one change, verifies it, and commits it alone on its own branch cut from the trunk — one fix = one branch `feature/AI_fix_<RULE-ID>` = one commit = one PR. Use after a performance report exists and the user wants the findings actually fixed. Do NOT use to produce the report (java-performance-review-skill), to fix anything the user did not select, or to push a contract/schema-breaking change through — that escalates to the normal SemVer vertical with its gates. Keywords - perf fix, apply findings, N+1 fix, index fix, AI_fix, one branch per fix."
     },
     {
       "name": "platform-landing",
